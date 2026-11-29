@@ -1,0 +1,1523 @@
+{
+  "schema_version": 2,
+  "description": "IP Significance Correction for electron and muon either as prompt or as tau decay product",
+  "corrections": [
+    { "name": "ipsig_correction",
+      "description": "IP significance correction for {lepFlav}",
+      "version": 1,
+      "inputs": [
+        { "name": "pt",
+          "type": "real",
+          "description": "Reconstructed lepton pT"
+        },
+        { "name": "eta",
+          "type": "real",
+          "description": "Reconstructed lepton eta"
+        },
+        { "name": "flavor",
+          "type": "int",
+          "description": "prompt or decay from tau : 0 - prompt, 1 - tauDecay"
+        },
+        { "name": "syst",
+          "type": "string",
+          "description": "nom, (prompt,tauDecay)__(up,down)"
+        }
+      ],
+      "output": {
+        "name": "ipsig_correction",
+        "type": "real",
+        "description": "IP-Significance Correction"
+      },
+      "data": {
+        "nodetype": "category",
+        "input": "flavor",
+        "content": [
+          { "key": 0,
+            "value": {
+              "nodetype": "binning",
+              "input": "eta",
+              "edges": [ -2.1, -1.6, -1.0, 0.0, 1.0, 1.6, 2.1 ],
+              "content": [
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07, 0.0014917014724210634, -8.423664412689087e-05, 1.7262723575678728e-06, -1.4715671574695947e-08, 4.488850845385064e-11 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07, 0.0014917014724210634, -8.423664412689087e-05, 1.7262723575678728e-06, -1.4715671574695947e-08, 4.488850845385064e-11 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06, 0.0015348176137785386, -8.61622502550591e-05, 1.7620491992280862e-06, -1.503577671580873e-08, 4.601415486349802e-11 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06, 0.0015348176137785386, -8.61622502550591e-05, 1.7620491992280862e-06, -1.503577671580873e-08, 4.601415486349802e-11 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06, 0.0006751778804729589, -4.137923026389367e-05, 8.893046763081591e-07, -7.862446942392639e-09, 2.5127007995903404e-11 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06, 0.0006751778804729589, -4.137923026389367e-05, 8.893046763081591e-07, -7.862446942392639e-09, 2.5127007995903404e-11 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06, 0.0006751778804729589, -4.137923026389367e-05, 8.893046763081591e-07, -7.862446942392639e-09, 2.5127007995903404e-11 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06, 0.0006751778804729589, -4.137923026389367e-05, 8.893046763081591e-07, -7.862446942392639e-09, 2.5127007995903404e-11 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1367065033512707, -0.001447249947048827, 9.427174214068362e-06 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06, 0.0015348176137785386, -8.61622502550591e-05, 1.7620491992280862e-06, -1.503577671580873e-08, 4.601415486349802e-11 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06, 0.0015348176137785386, -8.61622502550591e-05, 1.7620491992280862e-06, -1.503577671580873e-08, 4.601415486349802e-11 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.124025714850071, -0.0008466340899997888, 6.4342830169623325e-06 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07, 0.0014917014724210634, -8.423664412689087e-05, 1.7262723575678728e-06, -1.4715671574695947e-08, 4.488850845385064e-11 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07, 0.0014917014724210634, -8.423664412689087e-05, 1.7262723575678728e-06, -1.4715671574695947e-08, 4.488850845385064e-11 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1279089522148438, -7.460340135365486e-05, 5.708635176346263e-07 ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "flow": "clamp"
+            }
+          },
+          { "key": 1,
+            "value": {
+              "nodetype": "binning",
+              "input": "eta",
+              "edges": [ -2.1, -1.6, -1.0, 0.0, 1.0, 1.6, 2.1 ],
+              "content": [
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05, 0.012593567714440538, -0.0008351988982711909, 2.046334976176169e-05, -2.155658753407407e-07, 8.313577983455859e-10 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05, 0.012593567714440538, -0.0008351988982711909, 2.046334976176169e-05, -2.155658753407407e-07, 8.313577983455859e-10 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06, 0.013168154732023341, -0.0008564594417025537, 2.0373993735506724e-05, -2.0616762331960105e-07, 7.535228975007723e-10 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06, 0.013168154732023341, -0.0008564594417025537, 2.0373993735506724e-05, -2.0616762331960105e-07, 7.535228975007723e-10 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05, 0.01397676142248139, -0.0009832273732398133, 2.4909222060441163e-05, -2.630737890334855e-07, 9.889238304709787e-10 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05, 0.01397676142248139, -0.0009832273732398133, 2.4909222060441163e-05, -2.630737890334855e-07, 9.889238304709787e-10 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05, 0.01397676142248139, -0.0009832273732398133, 2.4909222060441163e-05, -2.630737890334855e-07, 9.889238304709787e-10 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05, 0.01397676142248139, -0.0009832273732398133, 2.4909222060441163e-05, -2.630737890334855e-07, 9.889238304709787e-10 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 1.1004622018001438, -0.003169486200211787, 3.3970210176126396e-05 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06, 0.013168154732023341, -0.0008564594417025537, 2.0373993735506724e-05, -2.0616762331960105e-07, 7.535228975007723e-10 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06, 0.013168154732023341, -0.0008564594417025537, 2.0373993735506724e-05, -2.0616762331960105e-07, 7.535228975007723e-10 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.9973337237115182, 0.001480720882487291, -4.745081233655852e-06 ]
+                      }
+                    }
+                  ]
+                },
+                { "nodetype": "category",
+                  "input": "syst",
+                  "content": [
+                    { "key": "nom",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaLt1p0_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_eta1p0to1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "prompt_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2)",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_up",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) + sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05, 0.012593567714440538, -0.0008351988982711909, 2.046334976176169e-05, -2.155658753407407e-07, 8.313577983455859e-10 ]
+                      }
+                    },
+                    { "key": "tauDecay_etaGt1p6_stat_down",
+                      "value": {
+                        "nodetype": "formula",
+                        "expression": "[0] + [1]*min(max(x, 30.0), 100.0) + [2]*pow(min(max(x, 30.0), 100.0),2) - sqrt( [3] + [4]*min(max(x, 30.0), 100.0) + [5]*pow(min(max(x, 30.0), 100.0),2) + [6]*pow(min(max(x, 30.0), 100.0),3) + [7]*pow(min(max(x, 30.0), 100.0),4) )",
+                        "parser": "TFormula",
+                        "variables": [ "pt" ],
+                        "parameters": [ 0.8912329327635712, 0.005055378103678497, -2.989532070806859e-05, 0.012593567714440538, -0.0008351988982711909, 2.046334976176169e-05, -2.155658753407407e-07, 8.313577983455859e-10 ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "flow": "clamp"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
